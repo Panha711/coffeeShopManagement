@@ -3,8 +3,19 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
-import { Alert, Box, Button, Link as MuiLink, Stack, TextField, Typography } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  Checkbox,
+  FormControlLabel,
+  Link as MuiLink,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
 import AuthShell from "@/components/AuthShell";
+import PasswordField from "@/components/PasswordField";
 import { authService } from "@/services/auth.service";
 import { useAuthStore } from "@/store/authStore";
 
@@ -16,6 +27,7 @@ export default function LoginPage() {
   const setAdmin = useAuthStore((s) => s.setAdmin);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [remember, setRemember] = useState(false);
 
   const {
     register,
@@ -31,7 +43,7 @@ export default function LoginPage() {
     setError(null);
     setLoading(true);
     try {
-      const me = await authService.login(values);
+      const me = await authService.login({ ...values, remember });
       setAdmin(me);
       window.location.assign("/dashboard");
     } catch (e: unknown) {
@@ -73,14 +85,24 @@ export default function LoginPage() {
             helperText={errors.email?.message}
             {...register("email", { required: "Enter your email" })}
           />
-          <TextField
+          <PasswordField
             label="Password"
-            type="password"
             fullWidth
             autoComplete="current-password"
             error={!!errors.password}
             helperText={errors.password?.message}
             {...register("password", { required: "Enter your password" })}
+          />
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={remember}
+                onChange={(_, checked) => setRemember(checked)}
+                size="small"
+              />
+            }
+            label="Remember me"
+            sx={{ mx: 0, userSelect: "none" }}
           />
           <Button type="submit" variant="contained" fullWidth disabled={loading} sx={{ mt: 0.5 }}>
             {loading ? "Signing in…" : "Sign in"}

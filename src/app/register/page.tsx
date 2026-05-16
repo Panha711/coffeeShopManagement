@@ -13,6 +13,7 @@ import {
   Typography,
 } from "@mui/material";
 import AuthShell from "@/components/AuthShell";
+import PasswordField from "@/components/PasswordField";
 import { authService } from "@/services/auth.service";
 import { useAuthStore } from "@/store/authStore";
 
@@ -120,9 +121,8 @@ export default function RegisterPage() {
               },
             })}
           />
-          <TextField
+          <PasswordField
             label="Password"
-            type="password"
             fullWidth
             autoComplete="new-password"
             error={!!errors.password}
@@ -134,9 +134,8 @@ export default function RegisterPage() {
               onBlur: () => setPasswordFocused(false),
             })}
           />
-          <TextField
+          <PasswordField
             label="Confirm password"
-            type="password"
             fullWidth
             autoComplete="new-password"
             error={!!errors.confirmPassword}

@@ -15,11 +15,14 @@ export async function verifyPassword(plain: string, hash: string): Promise<boole
   return bcrypt.compare(plain, hash);
 }
 
-export async function signSessionToken(adminId: string): Promise<string> {
+export async function signSessionToken(
+  adminId: string,
+  expiresIn: string = "7d",
+): Promise<string> {
   return new SignJWT({ sub: adminId })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("7d")
+    .setExpirationTime(expiresIn)
     .sign(getSecret());
 }
 

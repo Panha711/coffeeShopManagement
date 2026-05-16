@@ -2,7 +2,11 @@ import { api } from "@/services/api";
 import type { AdminPublic } from "@/types";
 
 export const authService = {
-  async login(payload: { email: string; password: string }): Promise<AdminPublic> {
+  async login(payload: {
+    email: string;
+    password: string;
+    remember?: boolean;
+  }): Promise<AdminPublic> {
     const { data } = await api.post<AdminPublic>("/auth/login", payload);
     return data;
   },

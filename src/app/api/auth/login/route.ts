@@ -10,9 +10,9 @@ export const runtime = "nodejs";
 export async function POST(req: Request) {
   ensureServerEnv();
 
-  let body: { email?: string; password?: string };
+  let body: { email?: string; password?: string; remember?: boolean };
   try {
-    body = (await req.json()) as { email?: string; password?: string };
+    body = (await req.json()) as { email?: string; password?: string; remember?: boolean };
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     if (!admin || !(await verifyPassword(password, admin.password))) {
       return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
     }
-    return await authSuccessResponse(admin);
+    return await authSuccessResponse(admin, 200, { remember: body.remember === true });
   } catch (error) {
     console.error("[api/auth/login]", error);
     const { error: message, status } = formatAuthApiError(error);
